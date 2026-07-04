@@ -309,11 +309,63 @@ After seeding the database, use any of these accounts to log in:
 
 ## 📸 Screenshots
 
-> Screenshots and a video demo can be added here after deployment.
+### 🔐 Login Page
+![SecureFlow ERP Login Page](public/screenshots/login.png)
+> Secure authentication with MFA support, quick-access role buttons, and live system stats preview.
 
-| Login Page | Dashboard | Help Desk |
-|---|---|---|
-| Secure login with MFA | Real-time KPI dashboard | Kanban ticket board |
+---
+
+### 📊 Main Dashboard
+![SecureFlow ERP Dashboard](public/screenshots/dashboard.png)
+> Real-time KPIs, ticket trend area chart, asset distribution pie chart, and recent security incidents — all from live database.
+
+---
+
+### 👥 User Management
+![User Management](public/screenshots/users.png)
+> Full CRUD for all 7 user roles. Create, edit, disable users and assign departments with role-color-coded badges.
+
+---
+
+### 🖥️ Asset Management
+![IT Asset Management](public/screenshots/assets.png)
+> Register, assign, and track all IT hardware assets. Filter by category, toggle table/grid view, and generate QR codes.
+
+---
+
+### 🎫 Help Desk — Kanban Board
+![Help Desk Kanban](public/screenshots/helpdesk.png)
+> Ticket management with SLA countdown, priority badges, Kanban board view, and threaded comments per ticket.
+
+---
+
+### 🔒 Cybersecurity Monitor
+![Cybersecurity Management](public/screenshots/security.png)
+> Track security incidents, vulnerabilities with CVSS scores, and risk assessments. Color-coded by severity.
+
+---
+
+### 📋 Project Management
+![Project Management](public/screenshots/projects.png)
+> Manage IT projects with milestone tracking, team member assignment, and progress visualization.
+
+---
+
+### 📜 License Management
+![License Management](public/screenshots/licenses.png)
+> Monitor software licenses, seat usage bars, expiry alerts, and annual cost tracking per product.
+
+---
+
+### 📈 Reports & Analytics
+![Reports](public/screenshots/reports.png)
+> 6 built-in report types with interactive charts, date range filtering, and PDF/Excel/CSV export buttons.
+
+---
+
+### ⚙️ Settings & Security Policies
+![Settings](public/screenshots/settings.png)
+> Profile management, password policy, MFA configuration, active session revocation, and backup/DR configuration.
 
 ---
 
