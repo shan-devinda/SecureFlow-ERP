@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  role       String
+  roleLabel  String
+  department String
+  avatar     String
+  mfaEnabled Boolean  @default(false)
+  status     String   @default("Active")
+  phone      String?
+  lastLogin  String?
+  password   String   @default("$2a$10$wT/tN8o6V6l8jBf9tPj.u.sH1mI2yV4E1d/CqD3X6P8b3t9L9zV/u") // Mock hash for 'password'
+}
+
+model Asset {
+  id           String  @id @default(cuid())
+  assetTag     String  @unique // e.g. AST-001
+  name         String
+  category     String
+  assignedTo   String?
+  department   String
+  status       String
+  warranty     String?
+  ip           String?
+  serial       String?
+  vendor       String
+  purchaseDate String?
+  value        Float
+  notes        String?
+}
+
+model Ticket {
+  id          String    @id @default(cuid())
+  ticketId    String    @unique // e.g. TKT-1001
+  title       String
+  requester   String
+  assignedTo  String?
+  priority    String
+  status      String
+  category    String
+  created     String
+  slaDeadline String?
+  description String
+  comments    Comment[]
+}
+
+model Comment {
+  id        String @id @default(cuid())
+  author    String
+  content   String
+  timestamp String
+  ticketId  String
+  ticket    Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model License {
+  id         String  @id @default(cuid())
+  licenseId  String  @unique
+  software   String
+  vendor     String
+  type       String
+  totalSeats Int
+  usedSeats  Int
+  expiryDate String
+  cost       Float
+  status     String
+}
+
+model SecurityIncident {
+  id          String @id @default(cuid())
+  incidentId  String @unique
+  title       String
+  severity    String
+  status      String
+  reportedBy  String
+  date        String
+  affected    String
+  description String
+}
+
+model Vulnerability {
+  id          String @id @default(cuid())
+  vulnId      String @unique
+  title       String
+  system      String
+  cvss        Float
+  severity    String
+  status      String
+  discovered  String
+  owner       String
+}
+
+model Project {
+  id          String @id @default(cuid())
+  projectId   String @unique
+  name        String
+  manager     String
+  status      String
+  priority    String
+  progress    Int
+  startDate   String
+  endDate     String
+  team        String // JSON string of array
+  milestones  String // JSON string of array
+  description String
+}
+
+model Document {
+  id          String @id @default(cuid())
+  docId       String @unique
+  title       String
+  category    String
+  uploadedBy  String
+  date        String
+  size        String
+  status      String
+  version     String
+  description String
+}
+
+model PurchaseOrder {
+  id           String  @id @default(cuid())
+  poId         String  @unique
+  item         String
+  requestedBy  String
+  vendor       String
+  amount       Float
+  status       String
+  date         String
+  deliveryDate String?
+  approvedBy   String?
+}
+
+model Notification {
+  id      String  @id @default(cuid())
+  title   String
+  message String
+  type    String
+  time    String
+  read    Boolean @default(false)
+}
+
+model NetworkDevice {
+  id       String  @id @default(cuid())
+  deviceId String  @unique
+  name     String
+  type     String
+  ip       String?
+  location String
+  status   String
+  uptime   String?
+  vendor   String
+  model    String
+}
